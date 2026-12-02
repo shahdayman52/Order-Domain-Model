@@ -8,10 +8,7 @@ public class LoyaltyDiscount implements PricingPolicy {
             return 0;
         }
 
-        long subtotal = order.subtotal();
-        if (subtotal >= MAX_DISCOUNT * 100 / DISCOUNT_PERCENT) {
-            return MAX_DISCOUNT;
-        }
-        return subtotal * DISCOUNT_PERCENT / 100;
+        // BR-06: 10% of the subtotal, capped at 10_000 piastres
+        return Math.min(order.subtotal() * DISCOUNT_PERCENT / 100, MAX_DISCOUNT);
     }
 }

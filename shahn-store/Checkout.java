@@ -4,6 +4,9 @@ public class Checkout {
     private final PricingPolicy policy;
 
     public Checkout(PricingPolicy policy) {
+        if (policy == null) {
+            throw new IllegalArgumentException("pricing policy must not be null");
+        }
         this.policy = policy;
     }
 

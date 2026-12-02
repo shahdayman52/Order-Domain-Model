@@ -6,11 +6,15 @@ public class Product {
 
     // Main constructor: all validation lives here
     public Product(String sku, String name, long unitPrice) {
-        if(sku == null || sku.isBlank())
+        if (sku == null || sku.isBlank()) {
             throw new IllegalArgumentException("SKU must not be blank");
-
-        if(unitPrice <= 0)
+        }
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Product name must not be blank");
+        }
+        if (unitPrice <= 0) {
             throw new IllegalArgumentException("Unit price must be above 0, got " + unitPrice);
+        }
         this.sku = sku;
         this.name = name;
         this.unitPrice = unitPrice;
@@ -20,6 +24,7 @@ public class Product {
     public Product(String sku, long unitPrice) {
         this(sku, sku, unitPrice);
     }
+
     public String getSku() {
         return sku;
     }

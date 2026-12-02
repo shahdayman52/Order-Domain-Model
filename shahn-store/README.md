@@ -1,5 +1,16 @@
 # Shahn Store Order Domain
 
+## Build and run
+
+Requires JDK 21 or newer. From the `shahn-store` folder:
+
+```
+javac *.java
+java Main
+```
+
+## Rule map
+
 Rule map: each business rule and the class and method that enforces it.
 
 - BR-01: `Product` constructor (validates SKU and unit price; fields are `private final`, getters only)

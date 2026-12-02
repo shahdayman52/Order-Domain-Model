@@ -88,6 +88,15 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.out.println("Rejected: " + e.getMessage());
         }
+
+        // Step 1 check: a valid product shows its data through getters only,
+        // and an invalid one is refused by the constructor.
+        System.out.println("Product: " + cable.getSku() + " | " + egp(cable.getUnitPrice()));
+        try {
+            new Product("CBL-1M", "USB-C Cable", 0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid product: " + e.getMessage());
+        }
     }
 
     static String egp(long piastres) {
