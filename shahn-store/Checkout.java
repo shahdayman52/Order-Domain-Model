@@ -16,12 +16,17 @@ public class Checkout {
 
     // BR-08: VAT = 14% of (subtotal - discount), long arithmetic rounds down
     public long vat(Order order) {
-        return (order.subtotal() - discount(order)) * VAT_PERCENT / 100;
+        return vatOn(order.subtotal() - discount(order));
     }
 
-    // BR-08: total = subtotal - discount + VAT
+    // BR-08: total = subtotal - discount + VAT (discount is calculated once)
     public long total(Order order) {
-        return order.subtotal() - discount(order) + vat(order);
+        long afterDiscount = order.subtotal() - discount(order);
+        return afterDiscount + vatOn(afterDiscount);
+    }
+
+    private long vatOn(long afterDiscount) {
+        return afterDiscount * VAT_PERCENT / 100;
     }
 
     public PricingPolicy getPolicy() {

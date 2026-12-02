@@ -21,3 +21,10 @@ Rule map: each business rule and the class and method that enforces it.
 - BR-06: `LoyaltyDiscount.discountFor()` (10% of the subtotal, capped at 10_000 piastres)
 - BR-07: `BulkDiscount.discountFor()` (5% of the subtotal for 5 units or more)
 - BR-08: `Checkout.vat()` and `Checkout.total()` (14% VAT on subtotal minus discount, rounded down)
+
+## Stretch
+
+Run the stretch demo with `java StretchDemo` (after `javac *.java`). It also runs the Step 1 product check (a valid product printed through getters, and a product priced 0 rejected).
+
+- Third policy: `RamadanDiscount.discountFor()` (EGP 50 off orders above EGP 1,000), used through the same `Checkout` with no changes to `Checkout` or the loop
+- Same SKU: `Order.addLine()` merges a second line with the same SKU into the existing line by increasing its quantity (the merged quantity must still be 1 to 10)

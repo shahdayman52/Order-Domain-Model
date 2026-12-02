@@ -27,16 +27,32 @@ public class Order {
 
     // ---- Business actions ----
 
-    /** Adds a line; allowed only while the order is NEW and has fewer than 5 lines. */
+    /**
+     * Adds a line; allowed only while the order is NEW.
+     * If a line with the same SKU already exists, its quantity is increased
+     * instead of adding a second line. Otherwise at most 5 lines are allowed.
+     */
     public void addLine(Product p, int quantity) {
         if (status != OrderStatus.NEW) {
             throw wrongMove("add line to");
         }
+        // Validates the product and the 1 to 10 quantity before anything changes
+        OrderLine newLine = new OrderLine(p, quantity);
+
+        for (int i = 0; i < lineCount; i++) {
+            OrderLine existing = lines[i];
+            if (existing.getProduct().getSku().equals(p.getSku())) {
+                // OrderLine is immutable, so replace it; the merged quantity is validated again
+                lines[i] = new OrderLine(existing.getProduct(), existing.getQuantity() + quantity);
+                return;
+            }
+        }
+
         if (lineCount >= MAX_LINES) {
             throw new IllegalStateException(
                     "cannot add more than " + MAX_LINES + " lines to order " + orderNumber);
         }
-        lines[lineCount] = new OrderLine(p, quantity);
+        lines[lineCount] = newLine;
         lineCount++;
     }
 
